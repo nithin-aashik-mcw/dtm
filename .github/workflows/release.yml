@@ -8,6 +8,8 @@ jobs:
   release:
     name: Release on GitHub
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Get Release Version
         run: |
@@ -44,6 +46,7 @@ jobs:
           cd ..
 
       - name: Scp admin
+        if: github.repository == 'dtm-labs/dtm'
         env:
           host: 'ubuntu@en.dtm.pub'
           host2: 'ubuntu@dtm.pub'
